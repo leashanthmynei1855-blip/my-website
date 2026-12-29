@@ -1,0 +1,9 @@
+{
+  "name": "My Website",
+  "short_name": "MyApp",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#0000ff"
+}
