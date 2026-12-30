@@ -1,6 +1,6 @@
 {
-  "name": "My Website",
-  "short_name": "MyApp",
+  "name": "Myneni Calculator",
+  "short_name": "Myneni Calc",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
