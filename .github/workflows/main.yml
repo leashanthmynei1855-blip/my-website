@@ -37,3 +37,7 @@ jobs:
         with:
           name: website-test-report
           path: report.txt
+
+      - name: Run only if previous steps succeed
+        if: success()
+        run: echo "All previous steps completed successfully!"
