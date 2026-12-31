@@ -12,6 +12,7 @@ jobs:
     env:
       STUDENT: Developer
       TEST_SECRET: ${{ secrets.MY_TEST_SECRET }}
+      WEBSITE_NAME: ${{ vars.APP_NAME }}
 
     steps:
       - name: Checkout repository
@@ -25,6 +26,9 @@ jobs:
 
       - name: Display student
         run: echo "Hello, $STUDENT"
+
+      - name: Display website name
+        run: echo "Website: $WEBSITE_NAME"
 
       - name: Check secret availability
         run: |
