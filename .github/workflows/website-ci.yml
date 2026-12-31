@@ -1,0 +1,28 @@
+name: Website CI Check
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  website-check:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Check index.html exists
+        run: |
+          if [ -f index.html ]; then
+            echo "Success: index.html exists."
+          else
+            echo "Error: index.html is missing."
+            exit 1
+          fi
+
+      - name: Show success message
+        run: echo "Website CI check completed successfully!"
