@@ -20,6 +20,7 @@ jobs:
         run: date
 
   information:
+    needs: hello
     runs-on: ubuntu-latest
     steps:
       - name: Show runner information
