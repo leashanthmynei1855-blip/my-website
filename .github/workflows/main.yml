@@ -43,6 +43,17 @@ jobs:
             exit 1
           fi
 
+      - name: Create report file
+        run: |
+          echo "My First GitHub Actions Report" > report.txt
+          echo "Workflow completed successfully." >> report.txt
+
+      - name: Upload report artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: my-workflow-report
+          path: report.txt
+
   information:
     needs: hello
     runs-on: ubuntu-latest
