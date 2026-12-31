@@ -41,3 +41,37 @@ jobs:
       - name: Run only if previous steps succeed
         if: success()
         run: echo "All previous steps completed successfully!"
+
+      - name: Display failure message
+        if: failure()
+        run: echo "An earlier step failed. Please check the logs."
+
+      - name: Always display final message
+        if: always()
+        run: echo "Workflow execution has finished!"
+
+      - name: Display GitHub information
+        run: |
+          echo "Repository: ${{ github.repository }}"
+          echo "Branch: ${{ github.ref_name }}"
+          echo "Triggered by: ${{ github.actor }}"
+
+  matrix-test:
+    runs-on: ${{ matrix.os }}
+
+    strategy:
+      matrix:
+        os: [ubuntu-latest, windows-latest, macos-latest]
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Check website file
+        run: |
+          if [ -f index.html ]; then
+            echo "Website file found!"
+          else
+            echo "Website file missing!"
+            exit 1
+          fi
