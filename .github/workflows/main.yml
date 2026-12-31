@@ -11,6 +11,7 @@ jobs:
     runs-on: ubuntu-latest
     env:
       STUDENT: Developer
+      TEST_SECRET: ${{ secrets.MY_TEST_SECRET }}
 
     steps:
       - name: Checkout repository
@@ -24,6 +25,15 @@ jobs:
 
       - name: Display student
         run: echo "Hello, $STUDENT"
+
+      - name: Check secret availability
+        run: |
+          if [ -n "$TEST_SECRET" ]; then
+            echo "Secret is available."
+          else
+            echo "Secret is not available."
+            exit 1
+          fi
 
   information:
     needs: hello
