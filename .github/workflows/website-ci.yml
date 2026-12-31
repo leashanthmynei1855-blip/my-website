@@ -45,3 +45,13 @@ jobs:
       - name: Display failure message
         if: failure()
         run: echo "An earlier step failed. Please check the logs."
+
+      - name: Always display final message
+        if: always()
+        run: echo "Workflow execution has finished!"
+
+      - name: Display GitHub information
+        run: |
+          echo "Repository: ${{ github.repository }}"
+          echo "Branch: ${{ github.ref_name }}"
+          echo "Triggered by: ${{ github.actor }}"
