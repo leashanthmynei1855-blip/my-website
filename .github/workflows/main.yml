@@ -1,4 +1,4 @@
-name: My First Workflow
+name: Website CI Check
 
 on:
   push:
@@ -8,56 +8,32 @@ on:
   workflow_dispatch:
 
 jobs:
-  hello:
+  website-check:
     runs-on: ubuntu-latest
-    env:
-      STUDENT: Developer
-      TEST_SECRET: ${{ secrets.MY_TEST_SECRET }}
-      WEBSITE_NAME: ${{ vars.APP_NAME }}
 
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Say Hello
+      - name: Check index.html exists
         run: |
-          echo "Hello! My first GitHub Actions workflow is working."
-
-      - name: Show current date
-        run: date
-
-      - name: Display student
-        run: |
-          echo "Hello, $STUDENT"
-
-      - name: Display website name
-        run: |
-          echo "Website: $WEBSITE_NAME"
-
-      - name: Check secret availability
-        run: |
-          if [ -n "$TEST_SECRET" ]; then
-            echo "Secret is available."
+          if [ -f index.html ]; then
+            echo "Success: index.html exists."
           else
-            echo "Secret is not available."
+            echo "Error: index.html is missing."
             exit 1
           fi
 
-      - name: Create report file
-        run: |
-          echo "My First GitHub Actions Report" > report.txt
-          echo "Workflow completed successfully." >> report.txt
+      - name: Show success message
+        run: echo "Website CI check completed successfully!"
 
-      - name: Upload report artifact
+      - name: Create test report
+        run: |
+          echo "Website CI check passed!" > report.txt
+          echo "My GitHub Actions practice report." >> report.txt
+
+      - name: Upload test report
         uses: actions/upload-artifact@v4
         with:
-          name: my-workflow-report
+          name: website-test-report
           path: report.txt
-
-  information:
-    needs: hello
-    runs-on: ubuntu-latest
-    steps:
-      - name: Show runner information
-        run: |
-          echo "This is my second GitHub Actions job!"
