@@ -9,7 +9,6 @@ on:
 jobs:
   hello:
     runs-on: ubuntu-latest
-
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
@@ -19,3 +18,9 @@ jobs:
 
       - name: Show current date
         run: date
+
+  information:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Show runner information
+        run: echo "This is my second GitHub Actions job!"
